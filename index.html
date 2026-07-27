@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>宝可梦查询工具 - PokéAPI</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🔍 宝可梦查询工具</h1>
+            <p class="subtitle">使用 PokéAPI 探索宝可梦世界</p>
+        </header>
+
+        <div class="search-section">
+            <div class="search-box">
+                <input type="text" id="pokemonInput" placeholder="输入宝可梦名称或ID (例如: pikachu, 25, ditto)" />
+                <button id="searchBtn">搜索</button>
+            </div>
+            <div class="random-section">
+                <button id="randomBtn">随机宝可梦</button>
+            </div>
+        </div>
+
+        <div id="loading" class="loading hidden">
+            <div class="spinner"></div>
+            <p>加载中...</p>
+        </div>
+
+        <div id="error" class="error hidden"></div>
+
+        <div id="pokemonInfo" class="pokemon-info hidden">
+            <div class="pokemon-header">
+                <h2 id="pokemonName"></h2>
+                <span id="pokemonId" class="pokemon-id"></span>
+            </div>
+            
+            <div class="pokemon-content">
+                <div class="pokemon-image-section">
+                    <img id="pokemonImage" src="" alt="宝可梦图片" />
+                    <div class="image-controls">
+                        <button id="toggleShiny" class="shiny-btn">切换闪光形态</button>
+                    </div>
+                </div>
+
+                <div class="pokemon-details">
+                    <div class="info-section">
+                        <h3>基本信息</h3>
+                        <div class="info-grid">
+                            <div class="info-item">
+                                <span class="label">身高:</span>
+                                <span id="pokemonHeight"></span>
+                            </div>
+                            <div class="info-item">
+                                <span class="label">体重:</span>
+                                <span id="pokemonWeight"></span>
+                            </div>
+                            <div class="info-item">
+                                <span class="label">基础经验:</span>
+                                <span id="pokemonBaseExp"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="info-section">
+                        <h3>属性类型</h3>
+                        <div id="pokemonTypes" class="types-container"></div>
+                    </div>
+
+                    <div class="info-section">
+                        <h3>能力</h3>
+                        <div id="pokemonAbilities" class="abilities-container"></div>
+                    </div>
+
+                    <div class="info-section">
+                        <h3>基础属性</h3>
+                        <div id="pokemonStats" class="stats-container"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="pokemonList" class="pokemon-list hidden">
+            <h2>宝可梦列表</h2>
+            <div id="listContainer" class="list-container"></div>
+            <div class="pagination">
+                <button id="prevBtn" class="page-btn">上一页</button>
+                <span id="pageInfo" class="page-info"></span>
+                <button id="nextBtn" class="page-btn">下一页</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
